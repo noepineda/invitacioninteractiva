@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050508">
+  <meta name="description" content="Invitación a los quince años de Mia. 19 de febrero de 2027, 21:00 hs.">
+  <title>Mia · Mis quince años</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+  <div class="shooting-star shooting-star--one" aria-hidden="true"></div>
+  <div class="shooting-star shooting-star--two" aria-hidden="true"></div>
+  <div class="shooting-star shooting-star--three" aria-hidden="true"></div>
+  <div class="page-frame" aria-hidden="true"><span class="frame-corner frame-corner--tl"></span><span class="frame-corner frame-corner--br"></span></div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <main>
+    <section class="hero section" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> UNA NOCHE MÁGICA <span class="eyebrow-line"></span></p>
+        <p class="hero-pretitle">Estás invitado a celebrar</p>
+        <h1 id="hero-title" class="script hero-name">Mia</h1>
+        <div class="title-rule"><span>✦</span></div>
+        <p class="hero-subtitle">Mis quince años</p>
+        <p class="hero-date">19.02.27 <span>·</span> VIERNES</p>
+        <p class="hero-weekday">21:00 HS</p>
+        <a class="scroll-cue" href="#regalos" aria-label="Desplazarse a los detalles de la invitación">
+          <span>DESCUBRÍ LA INVITACIÓN</span>
+          <span class="scroll-cue-icon" aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <div class="hero-bottom-note" aria-hidden="true">19 · FEBRERO · 2027</div>
+    </section>
+
+
+    <section class="section gift-section" id="regalos" aria-labelledby="gift-title">
+      <div class="section-heading">
+        <div class="large-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img"><path d="M8 27h48v29H8zM5 19h54v10H5zM32 19v37M32 19c-13 0-18-3-18-9 0-4 3-6 7-6 7 0 11 15 11 15Zm0 0c13 0 18-3 18-9 0-4-3-6-7-6-7 0-11 15-11 15Z"/></svg>
+        </div>
+        <span class="section-kicker">UN DETALLE DE CORAZÓN</span>
+        <h2 id="gift-title" class="script">Regalos</h2>
+      </div>
+      <div class="message-card">
+        <p class="gift-message">Tu presencia es el regalo más bonito. Si deseas sorprenderme con un detalle, lo recibiré con todo mi corazón.</p>
+        <div class="alias-box">
+          <span class="alias-label">ALIAS</span>
+          <strong id="aliasValue">mia.ramirez.3</strong>
+          <button class="copy-button" type="button" id="copyAlias" aria-label="Copiar alias">COPIAR <span aria-hidden="true">▢</span></button>
+        </div>
+        <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section dress-section" id="vestimenta" aria-labelledby="dress-title">
+      <div class="section-heading">
+        <div class="large-icon" aria-hidden="true">
+          <!-- Icono lineal de vestido de gala -->
+          <svg viewBox="0 0 64 64" role="img"><path d="M25 8c0 5 2 8 7 8s7-3 7-8M25 16l-8 11 7 8-8 21h32l-8-21 7-8-8-11M24 35h16M17 56h30"/></svg>
+        </div>
+        <span class="section-kicker">UNA NOCHE ELEGANTE</span>
+        <h2 id="dress-title" class="script">Código de vestimenta</h2>
+      </div>
+      <div class="message-card dress-card">
+        <p class="dress-word">ELEGANTE</p>
+        <p class="dress-description">Reservar el color oscuro para la quinceañera.</p>
+        <div class="dress-accent" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+      </div>
+    </section>
+
+    <section class="section music-section" id="musica" aria-labelledby="music-title">
+      <div class="section-heading">
+        <div class="large-icon music-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img"><path d="M25 46V12l28-5v34M25 20l28-5"/><ellipse cx="17" cy="48" rx="9" ry="6"/><ellipse cx="45" cy="43" rx="9" ry="6"/></svg>
+        </div>
+        <span class="section-kicker">LA CANCIÓN DE ESTA NOCHE</span>
+        <h2 id="music-title" class="script">Música</h2>
+      </div>
+      <div class="music-card">
+        <div class="music-disc" aria-hidden="true"><span>♪</span></div>
+        <p class="track-title">IF ONLY</p>
+        <p class="track-artist">Dove Cameron</p>
+        <div class="spotify-embed-shell">
+          <iframe
+            class="spotify-embed"
+            title="Reproductor de IF ONLY de Dove Cameron en Spotify"
+            src="https://open.spotify.com/embed/track/1mRBJdpIgc3jZH8C3cN2WV?utm_source=generator&theme=0"
+            width="100%"
+            height="152"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+        <p class="music-helper">Tocá reproducir para escuchar la canción mientras recorrés la invitación.</p>
+        <a class="spotify-button" href="https://open.spotify.com/intl-es/track/1mRBJdpIgc3jZH8C3cN2WV?si=4ea5a58c63ba4070" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.1-10.55-1.14a.75.75 0 1 1-.34-1.46c4.58-1.05 8.5-.6 11.67 1.33.36.22.47.68.25 1.02Zm1.47-3.27a.94.94 0 0 1-1.3.31c-3.23-1.99-8.15-2.57-11.97-1.4a.94.94 0 1 1-.55-1.8c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.32 1.29Zm.12-3.4c-3.88-2.3-10.3-2.52-14.02-1.4a1.13 1.13 0 1 1-.65-2.16c4.27-1.3 11.37-1.05 15.86 1.62a1.13 1.13 0 0 1-1.19 1.94Z"/></svg>
+          ESCUCHAR EN SPOTIFY
+        </a>
+      </div>
+    </section>
+
+    <section class="section location-section" id="ubicacion" aria-labelledby="location-title">
+      <div class="section-heading">
+        <div class="large-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img"><path d="M50 27c0 14-18 29-18 29S14 41 14 27a18 18 0 1 1 36 0Z"/><circle cx="32" cy="27" r="6"/></svg>
+        </div>
+        <span class="section-kicker">EL LUGAR DE ESTA NOCHE</span>
+        <h2 id="location-title" class="script">Quinta Bautista</h2>
+        <p class="location-address">Aristóbulo del Valle 1684</p>
+      </div>
+      <figure class="venue-photo-shell">
+        <img
+          class="venue-photo"
+          src="assets/quinta-bautista.webp"
+          alt="Vista exterior de Quinta Bautista, el lugar donde celebraremos los quince años de Mia"
+          loading="lazy"
+          decoding="async"
+          width="679"
+          height="418">
+        <figcaption>Un lugar especial para una noche inolvidable</figcaption>
+      </figure>
+      <a class="directions-link" href="https://www.google.com/maps/search/?api=1&query=Quinta+Bautista+Aristobulo+del+Valle+1684" target="_blank" rel="noopener noreferrer">
+        CÓMO LLEGAR <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section class="section rsvp-section" id="confirmar" aria-labelledby="rsvp-title">
+      <div class="rsvp-glow" aria-hidden="true"></div>
+      <div class="section-heading">
+        <div class="large-icon whatsapp-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img"><path d="M53 30a21 21 0 0 1-31 18L11 51l3-10A21 21 0 1 1 53 30Z"/><path d="M24 22c1-1 2-1 3 0l3 5c1 1 0 2-1 3l-2 2c2 4 5 6 9 8l2-3c1-1 2-1 3 0l4 2c1 1 1 2 0 3-2 3-5 4-8 3-8-2-16-10-17-17-1-3 1-6 4-8Z"/></svg>
+        </div>
+        <span class="section-kicker">ME ENCANTARÍA QUE ESTÉS</span>
+        <h2 id="rsvp-title" class="script">Confirmar asistencia</h2>
+        <p class="section-intro">Tu respuesta me ayudará a preparar cada detalle.</p>
+      </div>
+      <a class="whatsapp-button" href="https://wa.me/5492612078188?text=Gracias%20por%20la%20Invitaci%C3%B3n%21%20Confirmo%20asistencia%20al%20evento%21" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23l5.5-1.4A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.3.9.9-3.2-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6.3-.6c.1-.2 0-.5 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg>
+        CONFIRMAR POR WHATSAPP
+      </a>
+      <p class="contact-note">También podés comunicarte con mamá:</p>
+      <a class="contact-phone" href="tel:+542617462161">261 746-2161 <span>· Mamá</span></a>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-star" aria-hidden="true">✧</div>
+      <p class="script footer-name">Mia</p>
+      <p class="footer-message">Gracias por ser parte de este momento tan especial.</p>
+      <p class="footer-date">MIS QUINCE AÑOS · 19.02.27</p>
+      <a href="#inicio" class="back-to-top">VOLVER AL INICIO ↑</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

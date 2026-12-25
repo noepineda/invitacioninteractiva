@@ -1,0 +1,32 @@
+INVITACIÓN DIGITAL - MIA, MIS QUINCE AÑOS
+
+ARCHIVOS
+- index.html: estructura y contenido de la invitación.
+- styles.css: diseño visual, animaciones, marco, tipografías y adaptación responsive.
+- script.js: cielo estrellado animado, efectos de aparición al hacer scroll, progreso de lectura y botón para copiar el alias.
+- assets/quinta-bautista.webp: fotografía del salón proporcionada para reemplazar el mapa.
+
+CÓMO PROBARLA
+1. Descomprimir la carpeta.
+2. Mantener la carpeta assets junto a index.html, styles.css y script.js.
+3. Abrir index.html en Chrome, Edge, Firefox o Safari.
+4. Para publicarla, subir toda la carpeta invitacion_mia a un hosting estático (por ejemplo, GitHub Pages, Netlify o un hosting propio).
+
+INTERACCIONES Y EFECTOS INCLUIDOS
+- Página vertical desplazable hacia arriba y abajo.
+- Sección independiente de "¿Cuándo? / ¿Dónde?" eliminada; la fecha y la hora permanecen en la portada.
+- Cielo negro con más estrellas brillantes que titilan y se desplazan suavemente, además de estrellas fugaces.
+- Marco dorado fijo en el borde de la pantalla.
+- Animación de entrada de títulos, textos, iconos y tarjetas al entrar en pantalla; el efecto vuelve a reproducirse al desplazarse en sentido contrario.
+- Fotografía de Quinta Bautista en lugar del mapa embebido.
+- Enlace "Cómo llegar" que abre indicaciones en Google Maps.
+- Alias en minúsculas: mia.ramirez.3, con botón para copiarlo.
+- Reproductor oficial integrado de Spotify para "IF ONLY" de Dove Cameron; la reproducción continúa mientras se recorre la invitación. El visitante debe tocar Play porque los navegadores móviles bloquean el autoplay con sonido.
+- Enlace externo a Spotify como alternativa para abrir el tema en la aplicación.
+- Botón de confirmación por WhatsApp al 261 207-8188 con mensaje precargado.
+- Teléfono de mamá visible y habilitado para llamar: 261 746-2161.
+
+NOTAS
+- Las tipografías se cargan desde Google Fonts; se necesita conexión a Internet para verlas tal como fueron diseñadas.
+- Los enlaces a Google Maps, Spotify y WhatsApp requieren conexión a Internet.
+- El fondo continúa siendo visible en dispositivos que tienen activada la preferencia "Reducir movimiento", pero las animaciones se desactivan para respetar esa configuración.
