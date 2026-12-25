@@ -151,7 +151,7 @@ main { position: relative; z-index: 1; }
 
 .gift-section, .music-section, .location-section { padding-top: 84px; }
 .large-icon { width: 82px; height: 82px; display: grid; place-items: center; margin: 0 auto 21px; border: 1px solid rgba(216,192,138,.58); border-radius: 50%; box-shadow: 0 0 26px rgba(216,192,138,.07), inset 0 0 18px rgba(216,192,138,.05); }
-.large-icon svg { width: 43px; height: 43px; stroke-width: 1.35;color:white }
+.large-icon svg { width: 43px; height: 43px; stroke-width: 1.35; }
 .message-card { max-width: 520px; margin: 0 auto; padding: 29px 22px 25px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); box-shadow: 0 13px 38px rgba(0,0,0,.16); }
 .gift-message { max-width: 410px; margin: 0 auto 23px; color: #e5ded3; font-family: var(--serif); font-size: clamp(19px, 5vw, 23px); line-height: 1.48; }
 .alias-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 12px; border: 1px solid rgba(216,192,138,.25); border-radius: 7px; background: rgba(0,0,0,.25); }
@@ -175,9 +175,6 @@ main { position: relative; z-index: 1; }
 .music-disc span { color: var(--gold-light); font-family: var(--serif); font-size: 38px; }
 .track-title { margin: 0; color: var(--white); font-family: var(--serif); font-size: 28px; letter-spacing: .15em; }
 .track-artist { margin: 4px 0 20px; color: var(--muted); font-family: var(--serif); font-size: 17px; }
-.spotify-embed-shell { width: 100%; max-width: 390px; margin: 0 auto 14px; overflow: hidden; border: 1px solid rgba(216,192,138,.35); border-radius: 12px; background: #121212; box-shadow: 0 8px 28px rgba(0,0,0,.28), 0 0 18px rgba(216,192,138,.06); }
-.spotify-embed { display: block; width: 100%; height: 152px; border: 0; }
-.music-helper { max-width: 330px; margin: 0 auto 17px; color: var(--muted); font-family: var(--serif); font-size: 15px; line-height: 1.35; }
 .spotify-button, .whatsapp-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 49px; padding: 0 20px; border-radius: 999px; text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .16em; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .spotify-button { border: 1px solid rgba(216,192,138,.55); color: var(--gold-light); background: rgba(216,192,138,.07); }
 .spotify-button svg { width: 20px; height: 20px; fill: currentColor; }
@@ -241,4 +238,32 @@ main { position: relative; z-index: 1; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .star, .shooting-star { animation: none !important; }
   .scroll-reveal { opacity: 1; transform: none; filter: none; }
+}
+
+
+/* Cuenta regresiva: sección independiente inmediatamente debajo de la fecha y hora. */
+.countdown-section { padding-top: 58px; padding-bottom: 72px; }
+.countdown-heading { margin: 13px 0 3px; font-size: clamp(43px, 11vw, 61px); line-height: 1.2; }
+.countdown-intro { margin: 0 0 25px; color: var(--muted); font-family: var(--serif); font-size: 18px; font-style: italic; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: min(100%, 490px); margin: 0 auto; }
+.countdown-unit { min-width: 0; padding: 17px 6px 14px; border: 1px solid rgba(216,192,138,.32); border-radius: 8px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); box-shadow: 0 0 22px rgba(216,192,138,.035), inset 0 0 15px rgba(255,255,255,.018); }
+.countdown-value { display: block; color: var(--white); font-family: var(--serif); font-size: clamp(27px, 7.5vw, 42px); font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.countdown-unit-label { display: block; margin-top: 8px; color: var(--gold); font-size: 8px; font-weight: 500; letter-spacing: .16em; }
+.countdown-finish { margin: 20px 0 0; color: var(--gold-light); font-family: var(--serif); font-size: 25px; }
+
+/* Iconografía blanca, manteniendo intacta la paleta del resto de la invitación. */
+.large-icon svg { color: #fff; stroke: #fff; fill: none; }
+.whatsapp-icon svg { fill: #fff; stroke: none; }
+.spotify-button svg, .whatsapp-button svg { fill: #fff; }
+.music-disc span { color: #fff; }
+.scroll-cue-icon { color: #fff; border-color: rgba(255,255,255,.58); }
+
+/* El reproductor sigue ocupando el mismo espacio; su inicio automático depende del navegador. */
+.spotify-embed { display: block; width: 100%; min-height: 152px; border: 0; border-radius: 9px; }
+.spotify-embed iframe { display: block; width: 100%; min-height: 152px; border: 0; border-radius: 9px; }
+
+@media (max-width: 380px) {
+  .countdown-grid { gap: 6px; }
+  .countdown-unit { padding: 14px 3px 12px; }
+  .countdown-unit-label { font-size: 7px; letter-spacing: .11em; }
 }

@@ -113,4 +113,76 @@
       }, 2200);
     });
   }
+
+  // Cuenta regresiva al viernes 19 de febrero de 2027 a las 21:00 (hora de Mendoza, UTC-3).
+  const countdownNodes = {
+    days: document.getElementById('countdownDays'),
+    hours: document.getElementById('countdownHours'),
+    minutes: document.getElementById('countdownMinutes'),
+    seconds: document.getElementById('countdownSeconds')
+  };
+  const countdownFinish = document.getElementById('countdownFinish');
+  const eventDate = new Date('2027-02-19T21:00:00-03:00').getTime();
+  const updateCountdown = () => {
+    if (!countdownNodes.days) return;
+    const remaining = Math.max(0, eventDate - Date.now());
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    countdownNodes.days.textContent = String(days).padStart(2, '0');
+    countdownNodes.hours.textContent = String(hours).padStart(2, '0');
+    countdownNodes.minutes.textContent = String(minutes).padStart(2, '0');
+    countdownNodes.seconds.textContent = String(seconds).padStart(2, '0');
+    if (remaining === 0 && countdownFinish) countdownFinish.hidden = false;
+  };
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  // Spotify: se intenta iniciar al cargar. Algunos navegadores, en especial Safari/iOS,
+  // bloquean la reproducción con sonido hasta que la persona toque la pantalla.
+  let spotifyController = null;
+  let spotifyPlayRequested = false;
+  const requestSpotifyPlay = () => {
+    if (!spotifyController) return;
+    try {
+      const result = spotifyController.play();
+      if (result && typeof result.catch === 'function') result.catch(() => {});
+      spotifyPlayRequested = true;
+    } catch (error) {
+      // El control integrado de Spotify queda disponible si el navegador bloquea autoplay.
+    }
+  };
+
+  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+    const mount = document.getElementById('spotifyEmbed');
+    if (!mount || !IFrameAPI || typeof IFrameAPI.createController !== 'function') return;
+    IFrameAPI.createController(mount, {
+      width: '100%',
+      height: '152',
+      uri: 'spotify:track:1mRBJdpIgc3jZH8C3cN2WV'
+    }, (controller) => {
+      spotifyController = controller;
+      if (typeof controller.addListener === 'function') {
+        controller.addListener('ready', requestSpotifyPlay);
+      }
+      // Primer intento automático al inicializar el reproductor.
+      requestSpotifyPlay();
+    });
+  };
+
+  let spotifyGestureUsed = false;
+  const retrySpotifyAfterGesture = () => {
+    if (!spotifyController || spotifyGestureUsed) return;
+    spotifyGestureUsed = true;
+    try {
+      const result = spotifyController.resume();
+      if (result && typeof result.catch === 'function') result.catch(() => {});
+    } catch (error) {
+      // Si el navegador no permite el inicio programático, la persona puede usar Play en Spotify.
+    }
+  };
+  window.addEventListener('pointerdown', retrySpotifyAfterGesture, { once: true, passive: true });
+  window.addEventListener('keydown', retrySpotifyAfterGesture, { once: true });
+
 })();
