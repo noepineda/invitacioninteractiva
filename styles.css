@@ -126,7 +126,7 @@ main { position: relative; z-index: 1; }
 }
 .hero-content { position: relative; width: 100%; max-width: 580px; }
 .eyebrow, .section-kicker, .hero-weekday, .hero-date, .footer-date {
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: .29em;
   color: var(--gold);
@@ -135,8 +135,8 @@ main { position: relative; z-index: 1; }
 .eyebrow-line { width: 30px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .eyebrow-line:last-child { transform: rotate(180deg); }
 .hero-pretitle { margin: 0 0 2px; color: #d6cfc3; font-family: var(--serif); font-size: clamp(18px, 5vw, 22px); font-style: italic; letter-spacing: .04em; }
-.script { font-family: var(--script); font-weight: 400; color: var(--gold-light); }
-.hero-name { margin: -2px 0 -3px; font-size: clamp(100px, 27vw, 168px); line-height: 1.04; text-shadow: 0 0 24px rgba(216,192,138,.13); }
+.script { font-family: var(--script); font-weight: 400; color: var(--gold-light); font-size: clamp(38px, 11vw, 52px); line-height: 1.1; letter-spacing: .02em; }
+.hero-name { margin: -2px 0 -3px; font-size: clamp(100px, 27vw, 168px); line-height: 1.4; text-shadow: 0 0 24px rgba(216,192,138,.13); }
 .title-rule { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold); font-size: 13px; margin: 5px 0 7px; }
 .title-rule::before, .title-rule::after { content: ""; display: block; width: 62px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim)); }
 .title-rule::after { transform: rotate(180deg); }
