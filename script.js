@@ -139,50 +139,119 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  // Spotify: se intenta iniciar al cargar. Algunos navegadores, en especial Safari/iOS,
-  // bloquean la reproducción con sonido hasta que la persona toque la pantalla.
+  // Spotify: cargar el reproductor oficial, delegar permiso de autoplay al iframe
+  // y realizar varios intentos al abrir. Los navegadores pueden exigir un toque real.
+  const spotifyMount = document.getElementById('spotifyEmbed');
+  const spotifyTrackUri = 'spotify:track:1mRBJdpIgc3jZH8C3cN2WV';
+  const spotifyAllow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
   let spotifyController = null;
-  let spotifyPlayRequested = false;
-  const requestSpotifyPlay = () => {
-    if (!spotifyController) return;
+  let spotifyHasStarted = false;
+  let spotifyUserInteracted = false;
+  let spotifyRetryTimers = [];
+
+  const grantSpotifyIframePermission = () => {
+    if (!spotifyMount) return;
+    const iframe = spotifyMount.querySelector('iframe');
+    if (!iframe) return;
+    iframe.setAttribute('allow', spotifyAllow);
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('loading', 'eager');
+    iframe.setAttribute('title', 'Reproductor de IF ONLY de Dove Cameron en Spotify');
+  };
+
+  // La API crea el iframe de forma dinámica. Se modifica su permiso apenas aparece.
+  let spotifyIframeObserver = null;
+  if (spotifyMount && 'MutationObserver' in window) {
+    spotifyIframeObserver = new MutationObserver(grantSpotifyIframePermission);
+    spotifyIframeObserver.observe(spotifyMount, { childList: true, subtree: true });
+  }
+
+  const clearSpotifyRetries = () => {
+    spotifyRetryTimers.forEach((timer) => window.clearTimeout(timer));
+    spotifyRetryTimers = [];
+  };
+
+  const requestSpotifyPlayback = (fromUserGesture = false) => {
+    if (!spotifyController || spotifyHasStarted) return;
+    grantSpotifyIframePermission();
     try {
-      const result = spotifyController.play();
-      if (result && typeof result.catch === 'function') result.catch(() => {});
-      spotifyPlayRequested = true;
+      // En una interacción real se usa resume() dentro del mismo evento de usuario.
+      // Al abrir la página se intenta play() cuando el reproductor informa que está listo.
+      const result = fromUserGesture
+        ? spotifyController.resume()
+        : spotifyController.play();
+      if (result && typeof result.catch === 'function') {
+        result.catch(() => {
+          // El navegador o Spotify pueden rechazar autoplay; el control nativo sigue disponible.
+        });
+      }
     } catch (error) {
-      // El control integrado de Spotify queda disponible si el navegador bloquea autoplay.
+      // La política de autoplay puede impedir el inicio sin interacción.
     }
   };
 
-  window.onSpotifyIframeApiReady = (IFrameAPI) => {
-    const mount = document.getElementById('spotifyEmbed');
-    if (!mount || !IFrameAPI || typeof IFrameAPI.createController !== 'function') return;
-    IFrameAPI.createController(mount, {
-      width: '100%',
-      height: '152',
-      uri: 'spotify:track:1mRBJdpIgc3jZH8C3cN2WV'
-    }, (controller) => {
-      spotifyController = controller;
-      if (typeof controller.addListener === 'function') {
-        controller.addListener('ready', requestSpotifyPlay);
-      }
-      // Primer intento automático al inicializar el reproductor.
-      requestSpotifyPlay();
+  const scheduleSpotifyAutoplayAttempts = () => {
+    clearSpotifyRetries();
+    // Reintentos breves cubren el tiempo que tarda en quedar listo el iframe de Spotify.
+    [0, 500, 1400, 2800, 5000, 8000].forEach((delay) => {
+      const timer = window.setTimeout(() => {
+        if (!spotifyHasStarted) {
+          requestSpotifyPlayback(spotifyUserInteracted);
+        }
+      }, delay);
+      spotifyRetryTimers.push(timer);
     });
   };
 
-  let spotifyGestureUsed = false;
-  const retrySpotifyAfterGesture = () => {
-    if (!spotifyController || spotifyGestureUsed) return;
-    spotifyGestureUsed = true;
-    try {
-      const result = spotifyController.resume();
-      if (result && typeof result.catch === 'function') result.catch(() => {});
-    } catch (error) {
-      // Si el navegador no permite el inicio programático, la persona puede usar Play en Spotify.
-    }
+  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+    if (!spotifyMount || !IFrameAPI || typeof IFrameAPI.createController !== 'function') return;
+
+    IFrameAPI.createController(spotifyMount, {
+      width: '100%',
+      height: '152',
+      uri: spotifyTrackUri
+    }, (controller) => {
+      spotifyController = controller;
+      grantSpotifyIframePermission();
+
+      if (typeof controller.addListener === 'function') {
+        controller.addListener('ready', () => {
+          grantSpotifyIframePermission();
+          scheduleSpotifyAutoplayAttempts();
+        });
+        controller.addListener('playback_started', () => {
+          spotifyHasStarted = true;
+          clearSpotifyRetries();
+        });
+        controller.addListener('playback_update', (event) => {
+          if (event && event.data && event.data.isPaused === false) {
+            spotifyHasStarted = true;
+            clearSpotifyRetries();
+          }
+        });
+      }
+
+      // El callback del controlador puede llegar antes o después del evento ready.
+      scheduleSpotifyAutoplayAttempts();
+      if (spotifyUserInteracted) requestSpotifyPlayback(true);
+    });
   };
-  window.addEventListener('pointerdown', retrySpotifyAfterGesture, { once: true, passive: true });
-  window.addEventListener('keydown', retrySpotifyAfterGesture, { once: true });
+
+  // No se consume el primer gesto si Spotify todavía está cargando: se recuerda
+  // y se inicia al estar listo. El intento ocurre sincrónicamente dentro del toque.
+  const onFirstUserInteraction = () => {
+    if (spotifyUserInteracted) return;
+    spotifyUserInteracted = true;
+    if (spotifyController && !spotifyHasStarted) requestSpotifyPlayback(true);
+  };
+  document.addEventListener('pointerdown', onFirstUserInteraction, { passive: true });
+  document.addEventListener('keydown', onFirstUserInteraction);
+
+  // Si la pestaña vuelve a primer plano, intentar continuar si el visitante ya interactuó.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && spotifyUserInteracted && spotifyController && !spotifyHasStarted) {
+      requestSpotifyPlayback(true);
+    }
+  });
 
 })();
